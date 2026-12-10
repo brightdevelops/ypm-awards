@@ -40,6 +40,9 @@ begin
      or to_regprocedure('ypm_private.begin_ballot_001(text,text,text,uuid)') is not null then
     raise exception 'Migration 003 is installed. This file is for databases without voter accounts. Don''t run it on this database.';
   end if;
+  if to_regprocedure('ypm_private.dashboard_json_all(text)') is not null then
+    raise exception 'Migration 010 is installed. Run 010_inventor_voter_list.down.sql first, then this file, then 010 again.';
+  end if;
 end;
 $$;
 

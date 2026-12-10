@@ -8,7 +8,10 @@ export const votesLabel = (n) => `${n} ${n === 1 ? 'vote' : 'votes'}`
 
 // The results dashboard, as it was before tabs. Only change: voter phone
 // numbers are masked (display only; the server still sends them).
-export default function ResultsTab({ data }) {
+// showVoterList: the voter list appears on /inventor only (see Admin.jsx).
+// With migration 010 the server also sends it only to the inventor key
+// (data.voter_list === false and no data.voters for any other key).
+export default function ResultsTab({ data, showVoterList = false }) {
   const [showVoters, setShowVoters] = useState(false)
   const [sharedOnly, setSharedOnly] = useState(false)
   const voters = data.voters || []
@@ -110,6 +113,13 @@ export default function ResultsTab({ data }) {
         </div>
       )}
 
+      {showVoterList && data.voter_list === false && (
+        <div className="card">
+          <p className="dim small">The voter list is only available when signed in with the inventor key.</p>
+        </div>
+      )}
+
+      {showVoterList && data.voter_list !== false && (
       <div className="card">
         <button className="linkBtn left" onClick={() => setShowVoters((s) => !s)}>
           {showVoters ? 'Hide' : 'Show'} voter list ({voters.length})
@@ -175,6 +185,7 @@ export default function ResultsTab({ data }) {
           </>
         )}
       </div>
+      )}
     </>
   )
 }

@@ -9,6 +9,14 @@
 
 begin;
 
+do $$
+begin
+  if to_regprocedure('ypm_private.dashboard_json_all(text)') is not null then
+    raise exception 'Migration 010 is installed. Run 010_inventor_voter_list.down.sql first, then this file, then 010 again.';
+  end if;
+end;
+$$;
+
 drop trigger if exists ballots_set_ip on public.ballots;
 drop function if exists ypm_private.set_ballot_ip();
 drop index if exists public.ballots_voter_ip_idx;

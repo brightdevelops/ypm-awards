@@ -13,6 +13,9 @@ const DOOR = window.location.pathname.replace(/\/+$/, '') || '/admin'
 const SESSION_STORE = `ypm-awards-admin-session${DOOR}`
 const EXPIRES_STORE = `${SESSION_STORE}:expires`
 const TAB_STORE = `ypm-awards-admin-tab${DOOR}`
+// The voter list shows on /inventor only. Migration 010 enforces it on the
+// server: only the inventor key receives the list at all.
+const SHOW_VOTER_LIST = DOOR === '/inventor'
 
 // Registered voters needs voter accounts (migrations 003–007), which this
 // release doesn't include. import.meta.env.DEV is fixed at build time, so a
@@ -384,7 +387,7 @@ export default function Admin() {
           id={`panel-${tab}`}
           aria-labelledby={`tab-${tab}`}
         >
-          {tab === 'results' && <ResultsTab data={data} />}
+          {tab === 'results' && <ResultsTab data={data} showVoterList={SHOW_VOTER_LIST} />}
           {tab === 'codes' && (
             <CodesTab data={data} adminRpc={adminRpc} reloadDashboard={load} />
           )}
